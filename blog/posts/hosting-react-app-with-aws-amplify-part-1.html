@@ -1,0 +1,73 @@
+---
+title: Part 1 — Hosting Your First React App using AWS Amplify (Beginner-Friendly Guide)
+date: 2025-12-08
+tags: AWS, AWS Amplify, Web hosting, Web development, Cloud computing
+cover: assets/img/blog/hosting-react-app-with-aws-amplify-part-1/1.jpeg
+show_cover: no
+original: https://medium.com/@psanjita18/part-1-hosting-your-first-react-app-using-aws-amplify-beginner-friendly-guide-6dae499c611c
+---
+<figure><img src="../assets/img/blog/hosting-react-app-with-aws-amplify-part-1/1.jpeg" alt="" loading="lazy"><figcaption>Source: <a href="https://www.kansoftware.com/what-is-cloud-based-system-engineering-a-360-overview/" target="_blank" rel="noopener">https://www.kansoftware.com/what-is-cloud-based-system-engineering-a-360-overview/</a></figcaption></figure>
+<p>As the world rapidly moves toward cloud-based applications, one of the most important skills for any developer is learning how to transition a project from <strong>local development</strong> to a <strong>live, shareable website</strong>. A React app running on your laptop is useful only to you, but once you publish it online, it becomes something others can see, interact with, and evaluate.</p>
+<p>When I was building my first React dashboard for my research work, everything looked perfect on localhost:3000. The graphs updated in real-time, the UI was clean, and the API calls were working. I proudly showed it during a meeting, and then my advisor casually asked:</p>
+<p><strong>“This is great… can you share the link with the team?”</strong></p>
+<p>That one question completely changed how I thought about development. <br> I realised that building the app was only <strong>half the journey</strong>. <br> The other half was learning how to <strong>deploy</strong> it.</p>
+<p>And like most beginners, I had no idea where to start.</p>
+<p>This is exactly the problem <strong>AWS Amplify</strong> solves: a simple and reliable way to take your frontend code and publish it on the internet.</p>
+<h2>Introduction</h2>
+<p>Before diving into Amplify, let’s understand the broader context.</p>
+<p>AWS (Amazon Web Services) is a cloud platform that offers more than 200 services for computing, storage, networking, databases, AI/ML, and application hosting. It powers a huge portion of the modern internet.</p>
+<p>According to AWS:</p>
+<blockquote><strong><em>“Amazon Web Services (AWS) is the world’s most comprehensive and broadly adopted cloud platform.”</em></strong></blockquote>
+<p>Within AWS, there is a service specifically designed for frontend hosting, CI/CD, backend integration, and modern app development:</p>
+<blockquote><strong><em>“AWS Amplify is a set of tools and services that help frontend developers build, ship, and host full-stack applications on AWS.”</em></strong></blockquote>
+<p>In simple words:</p>
+<ul><li>You write your React code</li><li>Push it to GitHub</li><li>Amplify pulls it, builds it, and hosts it automatically</li></ul>
+<p>No servers, no manual uploads and most importantly, no complex configurations.</p>
+<p>Just connect once, and Amplify takes care of the rest.</p>
+<h2>Why do we need Amplify?</h2>
+<p>There are many ways to deploy a web app, including S3 + CloudFront, EC2 + NGINX, Firebase, Netlify, Vercel, and others. But Amplify solves one major beginner problem:</p>
+<p><strong>Deployment should not be harder than development.</strong></p>
+<p>Traditionally, hosting on AWS required:</p>
+<ul><li>Creating an S3 bucket</li><li>Setting public access permissions</li><li>Uploading build files</li><li>Configuring CloudFront</li><li>Adding SSL certificates</li><li>Managing DNS records</li><li>Repeating everything each time you update your code</li></ul>
+<figure><img src="../assets/img/blog/hosting-react-app-with-aws-amplify-part-1/2.jpeg" alt="" loading="lazy"><figcaption>Tradition deployment approach using AWS</figcaption></figure>
+<p>Amplify simplifies all of this into <strong>three steps</strong>:</p>
+<ol><li>Connect your GitHub repo</li><li>Deploy with one click</li><li>Push code → Amplify redeploys automatically</li></ol>
+<p>This is why Amplify is ideal for students, researchers, and developers who want a clean workflow without deep DevOps knowledge.</p>
+<figure><img src="../assets/img/blog/hosting-react-app-with-aws-amplify-part-1/3.jpeg" alt="" loading="lazy"><figcaption>Deployment with AWS Amplify</figcaption></figure>
+<h2>Step 1 — Push Your React App to GitHub</h2>
+<p>Amplify needs a Git repository as the “source” for deployment. <br> If your React project is ready, open your terminal:</p>
+<pre>cd your-react-project 
+git init 
+git add . 
+git commit -m "Initial commit"</pre>
+<p>Create a GitHub repository and push your code:</p>
+<pre>git remote add origin https://github.com/&lt;username&gt;/&lt;repo&gt;.git 
+git branch -M main 
+git push -u origin main</pre>
+<p>Your project is now hosted on GitHub — the first step toward deployment.</p>
+<h2>Step 2 — Deploy Through AWS Amplify</h2>
+<p>Once your code is on GitHub:</p>
+<ol><li>Open <strong>AWS Amplify Console</strong></li><li>Click <strong>“New App” → “Host web app”</strong></li><li>Select <strong>GitHub</strong></li><li>Authorize access</li><li>Choose your repository and branch</li></ol>
+<p>Amplify will auto-detect your framework and show default build settings like:</p>
+<pre>npm install 
+npm run build 
+npm run export</pre>
+<p>Click <strong>Deploy</strong>.</p>
+<p>Amplify will:</p>
+<ul><li>Download your code</li><li>Install dependencies</li><li>Build your React app</li><li>Host it globally</li><li>Provide a URL like:</li></ul>
+<p><a href="https://main.randomhash.amplifyapp.com/" target="_blank" rel="noopener">https://main.randomhash.amplifyapp.com</a></p>
+<p>Your dashboard is officially online.</p>
+<h2>Step 3 — Updating Your App</h2>
+<p>This part is effortless.</p>
+<p>If you add a new page, fix a bug, or change the UI, simply push to GitHub:</p>
+<pre>git add . 
+git commit -m "UI update" 
+git push</pre>
+<p>Amplify will automatically:</p>
+<ul><li>Detect the commit</li><li>Rebuild your project</li><li>Redeploy the new version</li><li>Update the live link</li></ul>
+<p>You never have to upload anything manually.</p>
+<h2>Conclusion</h2>
+<p>When I built my first React dashboard, deployment felt like a huge mystery. AWS Amplify changed that. It transformed something overwhelming into something smooth and even enjoyable. With one connection to GitHub, my project transitioned from <em>being a local project on my laptop</em> to a fully deployed, publicly accessible website.</p>
+<p><strong><em>“Amplify gives beginners a powerful way to publish real applications without learning complex cloud systems.”</em></strong></p>
+<p>If you’re a student, researcher, or developer trying to get your first app online, I hope this guide made the process clearer and a little less intimidating. You’re already building great things; now it’s time to share them with the world.</p>
+<p>Thank you so much for reading.<br>I appreciate you being here.<br>Stay tuned for <strong>Part 2</strong>, where we set up your <strong>custom domain</strong> and make your project look truly professional.</p>

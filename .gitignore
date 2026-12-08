@@ -1,0 +1,4 @@
+__pycache__/
+.chrome-cv-profile/
+_t_*.html
+.DS_Store
