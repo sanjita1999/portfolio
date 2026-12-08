@@ -4,12 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About &amp; Résumé — Sanjita Prajapati</title>
+  <link rel="canonical" href="https://sanjita1999.github.io/portfolio/about.html">
+  <meta property="og:url" content="https://sanjita1999.github.io/portfolio/about.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://sanjita1999.github.io/portfolio/assets/img/hero.jpg">
 <meta name="description" content="About Sanjita Prajapati: education, research and industry experience, awards, service and technical skills.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=20261208d">
-<script src="assets/js/main.js?v=20261208d"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=20261208e">
+<script src="assets/js/main.js?v=20261208e"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -19,9 +23,10 @@
     <a class="brand" href="index.html"><span class="brand-mark">SP</span>Sanjita Prajapati</a>
     <ul class="nav-links" id="nav-links">
       <li><a href="index.html">Home</a></li>
-      <li><a href="projects.html">Projects</a></li>
+      <li><a href="projects.html">Research</a></li>
       <li><a href="publications.html">Publications</a></li>
-      <li><a href="conferences.html">Conferences</a></li>
+      <li><a href="engineering.html">Engineering</a></li>
+      <li><a href="conferences.html">Talks</a></li>
       <li><a href="blog.html">Blog</a></li>
       <li><a href="about.html" aria-current="page">About</a></li>
       <li><a href="mailto:sanjitap@iastate.edu">Contact</a></li>
@@ -74,7 +79,7 @@
   <!-- Chapters -->
   <section class="section journey">
     <div class="wrap">
-      <div class="section-head reveal"><div><span class="eyebrow">Chapters</span><h2>The road so <em>far</em></h2></div><p>Each step changed the question I was asking. The timeline below is the short version; the full record follows.</p></div>
+      <div class="section-head reveal"><div><span class="eyebrow">Chapters</span><h2>The road so <em>far</em></h2></div><p>Each step changed the question I was asking. The timeline below is the short version; the <a href="assets/Sanjita_Prajapati_CV.pdf" download>CV</a> has the full record.</p></div>
       <ol class="chapters">
         <li class="chapter reveal">
           <span class="ch-when">2017 — 2021</span>
@@ -105,7 +110,7 @@
           <div>
             <h3>Trust, not just accuracy</h3>
             <p class="ch-where">Iowa State University, Reactor Laboratory · Ph.D. in Computer Engineering with Dr. Anuj Sharma</p>
-            <p>Two fronts where AI's limits touch human lives. In healthcare: clinical speech for cognitive health with NIH Bridge2AI Voice, including an ML4H 2026 paper showing that assessment protocols alone can predict diagnoses. In transportation: physical AI and generative simulation, backed by a $200K Amazon Research Award I authored and an NSF ACCESS allocation. Alongside the research, live systems for Iowa DOT and InTrans, and five undergraduates mentored.</p>
+            <p>Two fronts where AI's limits touch human lives. In healthcare: clinical speech for cognitive health with NIH Bridge2AI Voice, including an ML4H 2026 paper showing that assessment protocols alone can predict diagnoses. In transportation: physical AI and generative simulation, supported by a $200K Amazon Research Award in AWS credits (I wrote the proposal; PI Prof. Anuj Sharma) and an NSF ACCESS allocation. Alongside the research, live systems for Iowa DOT and InTrans, and five undergraduates mentored.</p>
           </div>
         </li>
         <li class="chapter reveal">
@@ -128,74 +133,26 @@
     </div>
   </section>
 
+  <!-- Belief -->
+  <section class="section belief-wrap" style="padding-top: 0">
+    <div class="wrap">
+      <blockquote class="belief reveal">
+        <p>Research should make a <em>difference</em>, not just a paper.</p>
+        <footer>The reason I still build software people use every day, alongside the papers.</footer>
+      </blockquote>
+    </div>
+  </section>
+
   <!-- Experience -->
   <section class="section" style="padding-top: 0">
     <div class="wrap">
-      <div class="section-head"><div><span class="eyebrow">The full record</span><h2>Where I've <em>worked</em></h2></div></div>
-      <div class="timeline">
-        <article class="tl-item">
-          <time>May 2026 — Aug 2026</time>
-          <div>
-            <h3>Vaidio AI (IronYun, Inc.)</h3>
-            <div class="role">Applied AI Research Intern · Production-scale synthetic CCTV video for traffic safety</div>
-            <ul>
-              <li>Designed and built software that generates synthetic CCTV traffic video, closing a validation gap: real near-miss events are rare and hard to capture.</li>
-              <li>End-to-end framework: scenario definition, CARLA physics simulation, NVIDIA Cosmos video-to-video generation and Blender photorealistic rendering for lane changes, interactions, crashes and near-misses.</li>
-              <li>Repeatable safety-critical scenarios with controlled trajectories for validating near-miss detection and time-to-collision (TTC) / post-encroachment time (PET) calculations.</li>
-              <li>Integrated scenario generation, video synthesis, quality validation and dataset management, with VLMs for automated video understanding and behavior verification.</li>
-            </ul>
-          </div>
-        </article>
-        <article class="tl-item">
-          <time>Aug 2024 — Present</time>
-          <div>
-            <h3>Iowa State University, Reactor Laboratory</h3>
-            <div class="role">Graduate Research Assistant</div>
-            <ul>
-              <li>Research in clinical speech AI, privacy-preserving representation learning, generative simulation and physical AI (see <a href="projects.html">projects</a>).</li>
-              <li>Built live apps for Iowa DOT and InTrans: ReactorIQ, WorkzoneIQ, Winter Maintenance IQ and the TrafficSignalVerse login hub.</li>
-              <li>Collaborations with Iowa DOT and InTrans, University of Nebraska Medical Center, NIH Bridge2AI Voice, IIT Kanpur and IIT Madras, Purdue Data Mine and Beck's Hybrids; computing from Amazon Research Awards and NSF ACCESS.</li>
-            </ul>
-          </div>
-        </article>
-        <article class="tl-item">
-          <time>Aug 2025 — Dec 2025</time>
-          <div>
-            <h3>The Data Mine, Purdue University</h3>
-            <div class="role">Graduate Data Science Researcher · Beck's Hybrids</div>
-            <ul>
-              <li>Analyzed multi-year kernel depth and agronomic data to improve hybrid selection across growing conditions.</li>
-              <li>Cleaned large datasets with Python and SQL; built linear mixed-effects, XGBoost and Random Forest models for yield and test weight.</li>
-              <li>Assessed effects of kernel depth and width, soil and environment on yield for data-driven hybrid ranking.</li>
-            </ul>
-          </div>
-        </article>
-        <article class="tl-item">
-          <time>Oct 2022 — Jul 2024</time>
-          <div>
-            <h3>Indian Institute of Technology Kanpur</h3>
-            <div class="role">Research Assistant</div>
-            <ul>
-              <li>Computer vision, deep learning and generative AI for traffic surveillance and vision-based safety assessment.</li>
-              <li>End-to-end pipelines for real-time motorcycle helmet and red-light violation detection with customized YOLO, multi-object tracking and ANPR/CCTV vehicle re-identification.</li>
-              <li>AI City Challenge Track 5 organizing committee (CVPR Workshops 2023 and 2024): data collection, 12-member annotation team, evaluation scripts.</li>
-              <li>Compared VLMs (CLIP, BLIP, OWL-ViT, LLaVA-NeXT, GPT-4o) on transportation tasks, and multi-level GANs for thermal night detection.</li>
-            </ul>
-          </div>
-        </article>
-        <article class="tl-item">
-          <time>Aug 2021 — Sep 2022</time>
-          <div>
-            <h3>Efkon India Pvt. Ltd.</h3>
-            <div class="role">Software Engineer</div>
-            <ul>
-              <li>Built a configurable computer vision pipeline from scratch on NVIDIA Jetson Xavier with DeepStream and Kafka, replacing large GPU systems and cutting hardware costs about 10-fold.</li>
-              <li>Multi-camera decoding, real-time inference and tracking, event recording, live streaming and a Python analytics backend.</li>
-              <li>Trained Tiny YOLOv4 and ResNet models for two-, three-wheelers, light and heavy vehicles and pedestrians.</li>
-              <li>Adaptive Traffic Control System: C++ interface to traffic-control hardware (XML, sockets, multithreading) and Python unit tests with automated reports.</li>
-            </ul>
-          </div>
-        </article>
+      <div class="section-head"><div><span class="eyebrow">Career</span><h2>Where I've <em>worked</em></h2></div><p>The short version. Details are in the <a href="assets/Sanjita_Prajapati_CV.pdf" download>academic CV</a> and the <a href="assets/Sanjita_Prajapati_Resume.pdf" download>research résumé</a>.</p></div>
+      <div class="news">
+        <div class="news-item"><time>2024 — now</time><div><h3>Iowa State University, Reactor Laboratory</h3><p>Graduate Research Assistant. Trustworthy AI research, plus production systems for Iowa DOT and InTrans.</p></div><span class="tag status">Ph.D.</span></div>
+        <div class="news-item"><time>2026</time><div><h3>Vaidio AI (IronYun, Inc.)</h3><p>Applied AI Research Intern. Production-scale synthetic CCTV video for traffic safety.</p></div><span class="tag">Industry</span></div>
+        <div class="news-item"><time>2025</time><div><h3>The Data Mine, Purdue University</h3><p>Graduate Data Science Researcher with Beck's Hybrids. Yield models for hybrid selection.</p></div><span class="tag">Industry</span></div>
+        <div class="news-item"><time>2022 — 2024</time><div><h3>Indian Institute of Technology Kanpur</h3><p>Research Assistant. Traffic computer vision and AI City Challenge organization.</p></div><span class="tag">Research</span></div>
+        <div class="news-item"><time>2021 — 2022</time><div><h3>Efkon India Pvt. Ltd.</h3><p>Software Engineer. Edge computer vision on NVIDIA Jetson for adaptive traffic signals.</p></div><span class="tag">Industry</span></div>
       </div>
     </div>
   </section>
@@ -220,99 +177,49 @@
         <ul class="list">
           <li><b>Second Place, Student Poster Competition</b><span>ITS Heartland Annual Meeting, Omaha–La Vista, Apr 2026 · Physics-Informed Neural Network based Smart Work Zone Traffic Simulation</span></li>
           <li><b>Second Place, Thomas J. Seburn Student Paper Award</b><span>Joint SDITE/MOVITE Spring Meeting, Memphis, Apr 2025 · Evaluation and Comparison of Visual Language Models for Transportation Engineering Problems</span></li>
-          <li><b>Travel Scholarship ($2,500)</b><span>University of Florida, 2026 · Bridge2AI All-Hands Meeting, Washington, D.C.</span></li>
+          <li><b>Travel Scholarship ($2,500)</b><span>University of Florida, 2026 · Bridge2AI All-Hands Meeting, Rockville, Maryland (Washington, D.C. area)</span></li>
           <li><b>Travel Scholarship ($1,000)</b><span>Boston University, Nov 2026 · Neuroscience of the Everyday World (N.E.W.) Conference</span></li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- Talks -->
+  <!-- Service & leadership -->
   <section class="section" style="padding-top: 0">
     <div class="wrap">
-      <div class="section-head"><div><span class="eyebrow">Talks</span><h2>Conference presentations &amp; participation</h2></div></div>
-      <div class="news">
-        <div class="news-item"><time>Dec 2026</time><div><h3>ML4H Symposium 2026, Sydney</h3><p>Accepted proceedings paper and presentation: Protocol Before Pathology.</p></div><span class="tag health">Paper</span></div>
-        <div class="news-item"><time>Nov 2026</time><div><h3>N.E.W. Conference, Boston University</h3><p>Interdisciplinary discussions on naturalistic behavior, digital biomarkers and brain health; $1,000 travel scholarship.</p></div><span class="tag">Attendee</span></div>
-        <div class="news-item"><time>Nov 2026</time><div><h3>Chen Institute Symposium AIAS+ 2026, San Francisco</h3><p>Two posters accepted for ACM Proceedings: Acoustic Detectability and Probing Cognitive Information.</p></div><span class="tag status">Posters</span></div>
-        <div class="news-item"><time>Oct 2026</time><div><h3>NIH Bridge2AI Fall 2026 All-Hands Meeting, Rockville</h3><p>Presented clinical speech intelligence and digital biomarker research; $2,500 travel scholarship.</p></div><span class="tag status">Talk</span></div>
-        <div class="news-item"><time>May 2026</time><div><h3>Bridge2AI Voice AI Symposium &amp; Hackathon, St. Petersburg</h3><p>Scientific discussions and a synthetic audio generation hackathon project.</p></div><span class="tag">Hackathon</span></div>
-        <div class="news-item"><time>Apr 2026</time><div><h3>ITS Heartland Annual Meeting, Omaha</h3><p>Physics-informed neural network for smart work zone traffic simulation; second place poster.</p></div><span class="tag">Award</span></div>
-        <div class="news-item"><time>Jan 2026</time><div><h3>Transportation Research Board 105th Annual Meeting, Washington, D.C.</h3><p>Physics-informed neural networks for work zone traffic modeling and planning.</p></div><span class="tag status">Talk</span></div>
-        <div class="news-item"><time>Dec 2025</time><div><h3>CTRG 2025, IIT Guwahati</h3><p>Artificial Dawn: GAN-based nighttime detection of FHWA Class 2/3 vehicles.</p></div><span class="tag mobility">Paper</span></div>
-        <div class="news-item"><time>2025</time><div><h3>AIAS 2025</h3><p>Multi-Frame Grid Perspective for Traffic Video Captioning and Context-Aware VQA.</p></div><span class="tag mobility">Paper</span></div>
-        <div class="news-item"><time>Apr 2025</time><div><h3>Joint SDITE/MOVITE Spring Meeting, Memphis</h3><p>Second place, Thomas J. Seburn Student Paper Award.</p></div><span class="tag">Award</span></div>
-        <div class="news-item"><time>2025</time><div><h3>MOVITE Fall Meeting (Des Moines) · TrAC Day 2025 (Ames)</h3><p>Technical sessions, AI research engagement and networking.</p></div><span class="tag">Attendee</span></div>
-        <div class="news-item"><time>2023 — 2024</time><div><h3>AI City Challenge, IEEE/CVF CVPR Workshops · MOVITE Fall Meeting 2024</h3><p>Track 5 organizing committee for the 7th and 8th challenges.</p></div><span class="tag">Organizer</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Leadership, mentorship, service -->
-  <section class="section" style="padding-top: 0">
-    <div class="wrap grid-2">
-      <div class="panel">
-        <h3>Research leadership &amp; infrastructure</h3>
-        <ul class="list">
-          <li><b>Reactor Laboratory, Iowa State</b><span>Aug 2024 — present</span></li>
-          <li><b>Cloud</b><span>Manage two AWS research accounts and shared infrastructure for about 12 lab users, including DeepInsight and CVAT.</span></li>
-          <li><b>Engineering practice</b><span>CI/CD across lab products, standardized GitHub repositories and version-control workflows.</span></li>
-          <li><b>GPUs</b><span>Administer GPU systems, including a shared four-GPU server for six users; support distributed training.</span></li>
-          <li><b>Production apps</b><span>Maintain ReactorIQ, WorkzoneIQ, Winter Maintenance IQ and TrafficSignalVerse.</span></li>
-        </ul>
-        <h3 style="margin-top: 32px">Mentorship</h3>
-        <ul class="list">
-          <li><b>Iowa State University · 2024 — present</b><span>Guided five undergraduates in AI, computer vision, transportation analytics and research software, from problem formulation to reproducible code.</span></li>
-          <li><b>IIT Kanpur · 2022 — 2024</b><span>Technical guidance for two Ph.D. and two master's students on computer vision, deep learning and ITS.</span></li>
-        </ul>
-      </div>
-      <div class="panel">
-        <h3>Peer review</h3>
-        <ul class="list">
-          <li><b>ICLR 2026 · MLHC 2026 · ML4H 2026</b><span>Machine learning and healthcare</span></li>
-          <li><b>AIAS 2025 · AIAS+ 2026</b><span>AI for science and society</span></li>
-          <li><b>IEEE ITSC 2026 · CTRG 2025</b><span>Intelligent transportation systems</span></li>
-        </ul>
-        <h3 style="margin-top: 32px">Teaching &amp; workshops</h3>
-        <ul class="list">
-          <li><b>AI4ward Bootcamp Series, Iowa State · 2026</b><span>Helped Prof. Anuj Sharma organize and facilitate three hands-on bootcamps on LLMs, prompt engineering, generative AI, workflow automation and responsible AI.</span></li>
-          <li><b>Nov 13, 2026</b><span>Digital Ag Innovation Lab, ISU Research Park: full-day bootcamp.</span></li>
-          <li><b>Oct 9, 2026</b><span>Alliant Energy Ag Innovation Lab: hands-on LLM training for CCEE and InTrans faculty and staff (about 50–75 attendees planned).</span></li>
-          <li><b>Aug 13, 2026</b><span>Iowa State University: workshop organization and technical support.</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top: 0">
-    <div class="wrap grid-2">
-      <div class="panel">
-        <h3>Hackathons</h3>
-        <ul class="list">
-          <li><b>AWS + Iowa State Hackathon (AWS Kiro), 2026</b><span>Team 2: Major &amp; Learning-Community Matcher, an AI-assisted advising prototype recommending majors, learning communities and course pathways from ISU catalog data.</span></li>
-          <li><b>Bridge2AI ONE Voice Hackathon 2026</b><span>St. Petersburg, Florida: synthetic audio generation for healthcare AI and voice research. <a href="https://bridge2ai.org/event/2026-voice-ai-symposium-hackathon/" target="_blank" rel="noopener">Hackathon ↗</a></span></li>
-        </ul>
-        <h3 style="margin-top: 32px">Student leadership</h3>
-        <ul class="list">
-          <li><b>Transportation Student Association, Iowa State</b><span>Social Chair and Travel Risk Management Officer · Aug 2025 — May 2026 · affiliated with ITE</span></li>
-        </ul>
-      </div>
-      <div class="panel">
-        <h3>Science communication</h3>
-        <ul class="list">
-          <li><b>3,700+ LinkedIn followers</b><span>650,000+ impressions and 117,180 members reached in the past year (self-reported, Nov 2026).</span></li>
-          <li><b>Technical writing</b><span>Articles on AI, computer vision, generative AI, cloud computing and research methods on <a href="https://medium.com/@psanjita18" target="_blank" rel="noopener">Medium</a>.</span></li>
-        </ul>
-        <h3 style="margin-top: 32px">Book chapter</h3>
-        <ul class="list">
-          <li><b>Machine Learning and Big Data Processing for ITS</b><span>S. Prajapati, A. Sharma, S. Mandal, L. Devi · with Iowa State and IIT Madras · unpublished manuscript</span></li>
-        </ul>
+      <div class="section-head"><div><span class="eyebrow">Community</span><h2>Academic service &amp; <em>leadership</em></h2></div><p>Talks and posters are on the <a href="conferences.html">Talks page</a>.</p></div>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Peer review</h3>
+          <ul class="list">
+            <li><b>ICLR 2026 · MLHC 2026 · ML4H 2026</b><span>Machine learning and healthcare</span></li>
+            <li><b>AIAS 2025 · AIAS+ 2026 · IEEE ITSC 2026 · CTRG 2025</b><span>AI for science and intelligent transportation</span></li>
+          </ul>
+          <h3 style="margin-top: 32px">Mentorship</h3>
+          <ul class="list">
+            <li><b>Iowa State · 2024 — now</b><span>Five undergraduates in AI, computer vision and research software.</span></li>
+            <li><b>IIT Kanpur · 2022 — 2024</b><span>Two Ph.D. and two master's students in computer vision and ITS.</span></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>Leadership &amp; teaching</h3>
+          <ul class="list">
+            <li><b>AI City Challenge, CVPR Workshops 2023 and 2024</b><span>Track 5 organizing committee: data, annotation team, evaluation.</span></li>
+            <li><b>AI4ward Bootcamp Series, Iowa State · 2026</b><span>Co-facilitated three hands-on bootcamps on LLMs, generative AI and responsible AI with Prof. Anuj Sharma.</span></li>
+            <li><b>Reactor Laboratory infrastructure</b><span>Run two AWS research accounts and shared GPU servers for about 12 lab users.</span></li>
+            <li><b>Transportation Student Association · 2025 — 2026</b><span>Social Chair and Travel Risk Management Officer.</span></li>
+          </ul>
+          <h3 style="margin-top: 32px">Science communication</h3>
+          <ul class="list">
+            <li><b>3,700+ LinkedIn followers</b><span>Research notes on <a href="blog.html">the blog</a> and technical articles on <a href="https://medium.com/@psanjita18" target="_blank" rel="noopener">Medium</a>.</span></li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Skills -->
-  <section class="section" style="padding-top: 0">
+  <section class="section" id="skills" style="padding-top: 0">
     <div class="wrap">
       <div class="section-head"><div><span class="eyebrow">Toolbox</span><h2>Skills</h2></div></div>
       <div class="skills">

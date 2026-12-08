@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /cv.html
+Disallow: /resume.html
+
+Sitemap: https://sanjita1999.github.io/portfolio/sitemap.xml

@@ -174,7 +174,10 @@ def fix_paths(chunk, depth):
                   lambda m: f'{m.group(1)}="{pre}{m.group(2)}"', chunk)
 
 
-def page(title, desc, main, depth, current, image=None):
+SITE_URL = "https://sanjita1999.github.io/portfolio/"
+
+
+def page(title, desc, main, depth, current, image=None, url=""):
     top, bottom = shell_parts()
     top = top.replace(' aria-current="page"', "")
     top = top.replace(f'<a href="{current}">', f'<a href="{current}" aria-current="page">', 1)
@@ -183,9 +186,11 @@ def page(title, desc, main, depth, current, image=None):
                  lambda m: m.group(1) + html.escape(desc) + '"', top)
     top = re.sub(r'(<meta property="og:title" content=")[^"]*"',
                  lambda m: m.group(1) + html.escape(title) + '"', top)
-    if image:
+    if image:  # image is a site-root path; social cards need an absolute URL
         top = re.sub(r'(<meta property="og:image" content=")[^"]*"',
-                     lambda m: m.group(1) + image + '"', top)
+                     lambda m: m.group(1) + SITE_URL + image + '"', top)
+    top = re.sub(r'(<link rel="canonical" href=")[^"]*"', lambda m: m.group(1) + SITE_URL + url + '"', top)
+    top = re.sub(r'(<meta property="og:url" content=")[^"]*"', lambda m: m.group(1) + SITE_URL + url + '"', top)
     return fix_paths(top, depth) + '<main id="main">\n' + main + "\n</main>" + fix_paths(bottom, depth)
 
 
@@ -254,8 +259,8 @@ def post_page(p, newer, older):
     </div>
   </section>
   </article>'''
-    image = f'../{p["cover"]}' if p.get("cover") else None
-    return page(f'{p["title"]} — Sanjita Prajapati', p["summary"], main, 1, "blog.html", image)
+    image = p["cover"] if p.get("cover") else None
+    return page(f'{p["title"]} — Sanjita Prajapati', p["summary"], main, 1, "blog.html", image, f'blog/{p["slug"]}.html')
 
 
 def index_page(posts):
@@ -275,7 +280,7 @@ def index_page(posts):
       </div>''' if (issues or NEWSLETTER_URL) else ""
     main = f'''  <section class="cs-hero">
     <div class="wrap">
-      <span class="eyebrow">Blog</span>
+      <span class="eyebrow">Research notes &amp; technical blog</span>
       <h1>Notes from the lab and the terminal.</h1>
       <p class="lead">Tutorials and write-ups on computer vision, video pipelines, cloud deployment and research. {len(posts)} posts so far.</p>
     </div>
@@ -289,9 +294,9 @@ def index_page(posts):
       </div>
     </div>
   </section>'''
-    return page("Blog — Sanjita Prajapati",
-                "Tutorials and write-ups by Sanjita Prajapati on computer vision, GStreamer, AWS and AI research.",
-                main, 0, "blog.html")
+    return page("Research Notes & Technical Blog — Sanjita Prajapati",
+                "Research notes and technical tutorials by Sanjita Prajapati on trustworthy AI, computer vision, GStreamer and AWS.",
+                main, 0, "blog.html", url="blog.html")
 
 
 def update_home(posts):

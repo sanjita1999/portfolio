@@ -1,28 +1,33 @@
 #!/usr/bin/env python3
-"""Build the public two-page CV: cv.html (printable) and assets/Sanjita_Prajapati_CV.pdf.
+"""Build the public CV documents.
+
+  Academic CV (2 pages max):        cv.html      and assets/Sanjita_Prajapati_CV.pdf
+  Industry research resume (1 page): resume.html  and assets/Sanjita_Prajapati_Resume.pdf
+
 
 Publications are pulled from publications.html; everything else is the curated
 text below, kept short so the CV fits on two Letter pages. Contact details are
 limited to the ISU email, LinkedIn, Google Scholar, GitHub and Medium.
-Run:  python3 build_cv.py   (needs google-chrome for the PDF; cv.html is written either way)
-The script fails if the PDF runs past MAX_PAGES or if private details show up."""
-import datetime, pathlib, re, shutil, subprocess, sys
+Run:  python3 build_cv.py   (needs google-chrome for the PDFs; the HTML is written either way)
+The script fails if a PDF runs past its page limit or if private details show up."""
+import datetime, pathlib, re, shutil, subprocess, sys, tempfile
 
 SITE = pathlib.Path(__file__).resolve().parent
 MAX_PAGES = 2
 NAME = "Sanjita Prajapati"
-TITLE = "Ph.D. Candidate, Computer Engineering, Iowa State University"
+TITLE = "Ph.D. Student, Computer Engineering, Iowa State University"
 SEEKING = "Seeking a Summer 2027 research internship. Ph.D. expected Fall 2028."
 CONTACT = [("sanjitap@iastate.edu", "mailto:sanjitap@iastate.edu"),
+           ("sanjita1999.github.io/portfolio", "https://sanjita1999.github.io/portfolio/"),
            ("linkedin.com/in/sanjitap", "https://www.linkedin.com/in/sanjitap/"),
            ("Google Scholar", "https://scholar.google.com/citations?user=DpHQvdkAAAAJ&hl=en"),
            ("github.com/sanjita1999", "https://github.com/sanjita1999"),
            ("medium.com/@psanjita18", "https://medium.com/@psanjita18")]
 FORBIDDEN = ["gmail", "+1 ", "515", "phone", "Ames, IA 5", "—"]  # private text and em dashes must not appear
 
-SUMMARY = ("Ph.D. researcher in trustworthy AI for healthcare and transportation safety, advised by Dr. Anuj Sharma at the "
-           "Reactor Laboratory. I study what models actually learn from clinical speech, how to protect patient identity in "
-           "learned representations, and whether physical-AI systems respond to physical evidence rather than visual patterns. "
+SUMMARY = ("Ph.D. researcher in trustworthy AI and multimodal learning, advised by Dr. Anuj Sharma at the Reactor Laboratory. "
+           "My work covers foundation model evaluation and reliability, privacy-preserving representation learning, and physical AI "
+           "with evidence-grounded generative models, tested in healthcare (clinical speech) and transportation safety. "
            "First-author papers at ML4H 2026 and AIAS+ 2026; author of a $200K Amazon Research Award proposal; 480+ citations. "
            "I also build and run production software for Iowa DOT and InTrans.")
 
@@ -81,50 +86,110 @@ SKILLS = [
 
 # --- Publications from publications.html -------------------------------
 pubs = (SITE / "publications.html").read_text(encoding="utf-8")
-groups = re.findall(r'<h2>(.*?)</h2>.*?<div class="pubs">(.*?)</div>\s*(?=<div class="section-head"|</div>\s*</section>)', pubs, re.S)
 def clean(t): return re.sub(r'<[^>]+>', '', t).replace('&amp;', '&')
-pub_rows, n = [], 0
-for h, block in groups:
-    h = clean(h)
-    rows = []
-    for a in re.findall(r'<article class="pub[^"]*">.*?</article>', block, re.S):
-        n += 1
+PUBS = []  # (group heading, [(names, title, venue, link, status)])
+for chunk in pubs.split('<div class="pub-group"')[1:]:
+    h = clean(re.search(r'<h2>(.*?)</h2>', chunk).group(1))
+    items = []
+    for a in re.findall(r'<article class="pub[^"]*"[^>]*>.*?</article>', chunk, re.S):
+        a = re.sub(r'<details.*?</details>', '', a, flags=re.S)
+        status = clean(re.search(r'class="pub-status">(.*?)</em>', a).group(1))
         title = clean(re.search(r'<h3>(.*?)</h3>', a).group(1))
         auth = re.search(r'class="authors">(.*?)</p>', a, re.S).group(1)
         auth = re.sub(r'\.\s*(Accepted;|Published\.|Under review, 2026\.|Manuscript in preparation\.|Chapter manuscript).*$', '.', clean(auth)).strip()
-        auth = auth.replace("S. Prajapati", "<b>S. Prajapati</b>")
+        auth = auth.replace(NAME, f"<b>{NAME}</b>")
         links = re.findall(r'<a href="(https?://[^"]+)"[^>]*>([^<]*)</a>', a)
         link = f' <a href="{links[0][0]}">[{links[0][1].lower()}]</a>' if links else ''
         m = re.match(r'^(.*?(?:[a-z]{2}|\)|</b>))\.\s+(?=[A-Z0-9]|arXiv)(.*)$', auth, re.S)
         names, venue = (m.group(1), m.group(2)) if m else (auth.rstrip('.'), '')
-        rows.append(f'<li>{names}. {title}. {venue}{link}</li>')
-    pub_rows.append(f'<p class="sub">{h}</p><ol start="{n - len(rows) + 1}">{"".join(rows)}</ol>')
+        items.append((names, title, venue, link, status))
+    PUBS.append((h, items))
+
+def cite(item):
+    names, title, venue, link, status = item
+    title += "" if title.endswith(("?", "!")) else "."
+    if status in ("Accepted", "Under review", "In preparation"):
+        venue = (venue.rstrip(".") + ". " if venue else "") + status + "."
+    return f"{names}. {title} {venue}{link}"
+
+def pub_list(groups):
+    out, n = [], 0
+    for h, items in groups:
+        lis = "".join(f'<li>{cite(it)}</li>' for it in items)
+        out.append(f'<p class="sub">{h}</p><ol start="{n + 1}">{lis}</ol>')
+        n += len(items)
+    return "".join(out)
 
 def rows(items):
     return "".join(f'<div class="row"><span class="k">{k}</span><div>{v}</div></div>' for k, v in items)
 
-edu = "".join(f'<div class="row"><span class="k">{when}</span><div><b>{deg}</b>, {org}. {note}</div></div>' for deg, org, when, note in EDUCATION)
-exp = "".join(f'<div class="row"><span class="k">{when}</span><div><b>{org}</b>, {role}<ul>{"".join(f"<li>{b}</li>" for b in bullets)}</ul></div></div>'
-              for org, role, when, bullets in EXPERIENCE)
-awards = "".join(f'<div class="row"><span class="k">{when}</span><div><b>{what}</b> {note}</div></div>' for what, when, note in FUNDING_AWARDS)
+def edu_rows(items):
+    return "".join(f'<div class="row"><span class="k">{when}</span><div><b>{deg}</b>, {org}. {note}</div></div>' for deg, org, when, note in items)
+def exp_rows(items):
+    return "".join(f'<div class="row"><span class="k">{when}</span><div><b>{org}</b>, {role}<ul>{"".join(f"<li>{b}</li>" for b in bullets)}</ul></div></div>'
+                   for org, role, when, bullets in items)
+def award_rows(items):
+    return "".join(f'<div class="row"><span class="k">{when}</span><div><b>{what}</b> {note}</div></div>' for what, when, note in items)
 
-sections = [
+SCHOLAR = '<p class="note">Full record: <a href="https://scholar.google.com/citations?user=DpHQvdkAAAAJ&amp;hl=en">Google Scholar</a>. Portfolio: <a href="https://sanjita1999.github.io/portfolio/">sanjita1999.github.io/portfolio</a>.</p>'
+CV_SECTIONS = [
     ("Research summary", f'<p>{SUMMARY}</p>'),
-    ("Education", edu),
-    ("Research and industry experience", exp),
-    ("Publications", "".join(pub_rows) + '<p class="note">Full record: <a href="https://scholar.google.com/citations?user=DpHQvdkAAAAJ&amp;hl=en">Google Scholar</a>.</p>'),
-    ("Funding and awards", awards),
+    ("Education", edu_rows(EDUCATION)),
+    ("Research and industry experience", exp_rows(EXPERIENCE)),
+    ("Publications", pub_list(PUBS) + SCHOLAR),
+    ("Funding and awards", award_rows(FUNDING_AWARDS)),
     ("Presentations", rows(TALKS)),
     ("Service, mentorship and outreach", rows(SERVICE)),
     ("Technical skills", rows(SKILLS)),
 ]
-body = "".join(f'<section><h2>{h}</h2>{c}</section>' for h, c in sections)
-contact = " &nbsp;|&nbsp; ".join(f'<a href="{u}">{v}</a>' for v, u in CONTACT)
-updated = datetime.date.today().strftime("%B %Y")
 
-doc = f'''<!doctype html>
+# --- Industry research resume (one page) --------------------------------
+RESUME_SUMMARY = ("Applied AI researcher who takes models from paper to production. Research on foundation model evaluation, "
+                  "privacy-preserving speech representations and physics-grounded generative simulation; first-author papers at "
+                  "ML4H 2026 and AIAS+ 2026; 480+ citations. Ships and operates production AI systems on AWS used daily by Iowa DOT and InTrans.")
+RESUME_EXPERIENCE = [
+    ("Iowa State University, Reactor Laboratory", "Graduate Research Assistant", "Aug 2024 to present", [
+        "Built a measurement-validity framework for clinical-speech benchmarks showing protocol-only models predict diagnosis (AUROC 0.995) across 629 participants; paper at ML4H 2026, code released.",
+        "Research on privacy-preserving speech embeddings and on evaluating video world models for safety-critical driving (both under review); physics-grounded crash simulation in CARLA.",
+        "Built and run ReactorIQ, WorkzoneIQ, Winter Maintenance IQ and TrafficSignalVerse; scaled camera safety monitoring from 100 to 500 feeds and cut ReactorIQ speed-alert latency from about 10 s to under 1 s.",
+        "Wrote the $200K Amazon Research Award proposal (AWS Trainium credits, PI Prof. Anuj Sharma) and an NSF ACCESS allocation of 2,000 GPU hours; manage lab AWS accounts and GPU servers.",
+    ]),
+    ("Vaidio AI (IronYun, Inc.)", "Applied AI Research Intern", "May 2026 to Aug 2026", [
+        "Built a production pipeline for synthetic CCTV traffic video (CARLA, NVIDIA Cosmos, Blender) that generates repeatable near-miss and crash scenarios to validate detection and TTC/PET metrics.",
+    ]),
+    ("Indian Institute of Technology Kanpur", "Research Assistant", "Oct 2022 to Jul 2024", [
+        "Real-time violation detection, tracking and re-identification; early benchmark of VLMs for transportation; AI City Challenge Track 5 organizer at CVPR Workshops 2023 and 2024.",
+    ]),
+    ("Efkon India Pvt. Ltd.", "Software Engineer", "Aug 2021 to Sep 2022", [
+        "Edge computer-vision pipeline on NVIDIA Jetson Xavier (DeepStream, Kafka) replacing GPU servers at about one tenth of the cost; C++ interface to adaptive signal hardware.",
+    ]),
+]
+RESUME_PUB_TITLES = ("Protocol Before Pathology", "Acoustic Detectability", "TrafficAtlas", "The 8th AI City Challenge")
+def selected_pubs():
+    items = [it for _, group in PUBS for it in group if it[1].startswith(RESUME_PUB_TITLES)]
+    return "<ol>" + "".join(f'<li>{cite(it)}</li>' for it in items) + "</ol>" + SCHOLAR
+RESUME_SKILLS = [
+    ("AI / ML", "Vision-language and generative models, LLMs, speech foundation models (WavLM, Whisper), privacy-preserving learning, calibration, edge AI"),
+    ("Tools", "Python, C++, SQL, PyTorch, OpenCV, DeepStream, CARLA, NVIDIA Cosmos, FastAPI, Docker, React, AWS (EC2, Lambda, S3, SageMaker, Trainium), PySpark"),
+]
+RESUME_AWARDS = [
+    ("Recognition", "2nd place, ITS Heartland poster (2026) and Seburn Student Paper Award (2025). Reviewer for ICLR, MLHC, ML4H and IEEE ITSC 2026; mentor to five undergraduates."),
+]
+RESUME_SECTIONS = [
+    ("Summary", f'<p>{RESUME_SUMMARY}</p>'),
+    ("Education", edu_rows(EDUCATION)),
+    ("Experience", exp_rows(RESUME_EXPERIENCE)),
+    ("Selected publications", selected_pubs()),
+    ("Skills and recognition", rows(RESUME_SKILLS + RESUME_AWARDS)),
+]
+
+def render(label, sections, html_name, pdf_name, max_pages):
+    body = "".join(f'<section><h2>{h}</h2>{c}</section>' for h, c in sections)
+    contact = " &nbsp;|&nbsp; ".join(f'<a href="{u}">{v}</a>' for v, u in CONTACT)
+    updated = datetime.date.today().strftime("%B %Y")
+    doc = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{NAME} CV</title><meta name="robots" content="noindex">
+<title>{NAME} {label}</title><meta name="robots" content="noindex">
 <style>
 @page {{ size: Letter; margin: 11mm 13mm; }}
 * {{ box-sizing: border-box; }}
@@ -152,30 +217,32 @@ ol {{ margin: 0 0 2pt; padding-left: 20px; }} ol li {{ margin: 0 0 .8pt; }}
 <body><div class="sheet">
 <header><h1>{NAME}</h1><p class="title">{TITLE}</p><p class="seeking">{SEEKING}</p><p class="contact">{contact}</p></header>
 {body}
-<p class="bar"><span>Curriculum vitae, {NAME}</span><span>Public version, updated {updated}</span></p>
+<p class="bar"><span>{label}, {NAME}</span><span>Public version, updated {updated}</span></p>
 </div></body></html>'''
+    doc = doc.replace("–", "-")  # en dashes to hyphens too
+    low = doc.lower()
+    bad = [w for w in FORBIDDEN if w.lower() in low]
+    if bad:
+        sys.exit(f"refusing to write {html_name}: found forbidden text {bad}")
+    (SITE / html_name).write_text(doc, encoding="utf-8")
+    print("wrote", html_name)
+    chrome = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
+    if not chrome:
+        sys.exit(f"google-chrome not found: open {html_name} in a browser and print to PDF")
+    out = SITE / "assets" / pdf_name
+    prof = tempfile.mkdtemp(prefix="cvchrome")  # fresh profile each run; a reused one can hang
+    subprocess.run([chrome, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--no-first-run", "--password-store=basic",
+                    f"--user-data-dir={prof}", f"--print-to-pdf={out}", (SITE / html_name).as_uri()], check=True,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
+    shutil.rmtree(prof, ignore_errors=True)
+    pages = None
+    info = shutil.which("pdfinfo")
+    if info:
+        m = re.search(r"Pages:\s+(\d+)", subprocess.run([info, str(out)], capture_output=True, text=True).stdout)
+        pages = int(m.group(1)) if m else None
+    print("wrote", out.relative_to(SITE), f"({pages} pages)" if pages else "")
+    if pages and pages > max_pages:
+        sys.exit(f"{html_name} is {pages} pages; trim the text in build_cv.py to fit {max_pages}")
 
-doc = doc.replace("–", "-")  # en dashes to hyphens too
-low = doc.lower()
-bad = [w for w in FORBIDDEN if w.lower() in low]
-if bad:
-    sys.exit(f"refusing to write CV: found forbidden text {bad}")
-(SITE / "cv.html").write_text(doc, encoding="utf-8")
-print("wrote cv.html")
-chrome = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
-if not chrome:
-    sys.exit("google-chrome not found: open cv.html in a browser and print to PDF")
-out = SITE / "assets" / "Sanjita_Prajapati_CV.pdf"
-prof = SITE.parent / ".chrome-cv-profile"
-subprocess.run([chrome, "--headless=new", "--disable-gpu", "--no-pdf-header-footer", "--no-first-run",
-                f"--user-data-dir={prof}", f"--print-to-pdf={out}", (SITE / "cv.html").as_uri()], check=True,
-               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=120)
-shutil.rmtree(prof, ignore_errors=True)
-pages = None
-info = shutil.which("pdfinfo")
-if info:
-    m = re.search(r"Pages:\s+(\d+)", subprocess.run([info, str(out)], capture_output=True, text=True).stdout)
-    pages = int(m.group(1)) if m else None
-print("wrote", out.relative_to(SITE), f"({pages} pages)" if pages else "")
-if pages and pages > MAX_PAGES:
-    sys.exit(f"CV is {pages} pages; trim the text in build_cv.py to fit {MAX_PAGES}")
+render("Curriculum vitae", CV_SECTIONS, "cv.html", "Sanjita_Prajapati_CV.pdf", MAX_PAGES)
+render("Research resume", RESUME_SECTIONS, "resume.html", "Sanjita_Prajapati_Resume.pdf", 1)

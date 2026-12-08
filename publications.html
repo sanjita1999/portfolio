@@ -4,12 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Publications — Sanjita Prajapati</title>
-<meta name="description" content="Open-access publications by Sanjita Prajapati: clinical speech AI, computer vision and transportation research.">
+  <link rel="canonical" href="https://sanjita1999.github.io/portfolio/publications.html">
+  <meta property="og:url" content="https://sanjita1999.github.io/portfolio/publications.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://sanjita1999.github.io/portfolio/assets/img/hero.jpg">
+<meta name="description" content="Publications by Sanjita Prajapati: clinical-speech benchmark validity, privacy-preserving speech AI, video world model evaluation and transportation computer vision.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=20261208d">
-<script src="assets/js/main.js?v=20261208d"></script>
+<link rel="stylesheet" href="assets/css/style.css?v=20261208e">
+<script src="assets/js/main.js?v=20261208e"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -19,9 +23,10 @@
     <a class="brand" href="index.html"><span class="brand-mark">SP</span>Sanjita Prajapati</a>
     <ul class="nav-links" id="nav-links">
       <li><a href="index.html">Home</a></li>
-      <li><a href="projects.html">Projects</a></li>
+      <li><a href="projects.html">Research</a></li>
       <li><a href="publications.html" aria-current="page">Publications</a></li>
-      <li><a href="conferences.html">Conferences</a></li>
+      <li><a href="engineering.html">Engineering</a></li>
+      <li><a href="conferences.html">Talks</a></li>
       <li><a href="blog.html">Blog</a></li>
       <li><a href="about.html">About</a></li>
       <li><a href="mailto:sanjitap@iastate.edu">Contact</a></li>
@@ -44,111 +49,176 @@
     <div class="wrap">
       <span class="eyebrow">Publications</span>
       <h1 style="max-width: 900px">Papers, preprints, reports and work in review.</h1>
-      <p class="hero-lead" style="margin-top: 20px">480+ citations. Published work links to the full text. Work under review is listed by title only until it is out.</p>
+      <p class="hero-lead" style="margin-top: 20px">480+ citations on Google Scholar (December 2026). Published work links to the paper, code, poster and BibTeX where available. Work under review is listed by title only until it is out.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="https://scholar.google.com/citations?user=DpHQvdkAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
-        <a class="btn btn-ghost" href="assets/Sanjita_Prajapati_CV.pdf" download>Download CV</a>
+        <a class="btn btn-ghost" href="assets/Sanjita_Prajapati_CV.pdf" download>Academic CV</a>
       </div>
     </div>
   </section>
 
   <section class="section" style="padding-top: 24px">
     <div class="wrap">
-      <div class="section-head"><div><span class="eyebrow">01</span><h2>Peer-reviewed <em>papers</em></h2></div><p>Published or accepted. Each entry links to the paper, the venue or a case study.</p></div>
+      <div class="filters" role="group" aria-label="Filter publications">
+        <button class="filter" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter" type="button" data-filter="published" aria-pressed="false">Published</button>
+        <button class="filter" type="button" data-filter="accepted" aria-pressed="false">Accepted</button>
+        <button class="filter" type="button" data-filter="review" aria-pressed="false">Under review</button>
+        <button class="filter" type="button" data-filter="prep" aria-pressed="false">In preparation</button>
+        <button class="filter" type="button" data-filter="preprint" aria-pressed="false">Preprints</button>
+        <button class="filter" type="button" data-filter="report" aria-pressed="false">Reports</button>
+      </div>
+      <div class="pub-group" data-cat="published accepted">
+      <div class="section-head"><div><span class="eyebrow">01</span><h2>Peer-reviewed <em>papers</em></h2></div><p>Published or accepted at a peer-reviewed venue.</p></div>
       <div class="pubs">
-        <article class="pub">
-          <span class="pub-venue">ML4H 2026</span>
-          <div><h3>Protocol Before Pathology: A Measurement-Validity Framework for Clinical-Speech Benchmarks</h3><p class="authors"><b>S. Prajapati</b>, M. Rizzo, A. Sharma. Machine Learning for Health, proceedings track, PMLR 346. Accepted; camera-ready submitted.</p></div>
-          <div class="pub-links"><a href="projects/protocol-before-pathology.html">Case study</a><a href="https://openreview.net/pdf?id=lCGfCzU2AB" target="_blank" rel="noopener">Paper</a><a href="https://github.com/sanjita1999/protocol-before-pathology" target="_blank" rel="noopener">Code</a><a href="https://ml4h.ahli.cc/attend/accepted-papers/" target="_blank" rel="noopener">Acceptance</a></div>
+        <article class="pub" data-cat="accepted">
+          <span class="pub-venue">ML4H 2026<em class="pub-status">Accepted</em></span>
+          <div><img class="pub-thumb" src="assets/img/protocol-before-pathology.jpg" alt="Main figure: protocol-only models predict diagnosis" loading="lazy"><h3>Protocol Before Pathology: A Measurement-Validity Framework for Clinical-Speech Benchmarks</h3><p class="authors"><b>Sanjita Prajapati</b>, Matthew Rizzo, Anuj Sharma. Machine Learning for Health, proceedings track, PMLR 346. Accepted; camera-ready submitted.</p></div>
+          <div class="pub-links"><a href="https://openreview.net/pdf?id=lCGfCzU2AB" target="_blank" rel="noopener">Paper</a><a href="https://github.com/sanjita1999/protocol-before-pathology" target="_blank" rel="noopener">Code</a><a href="assets/img/conferences/ml4h-2026/poster-protocol-before-pathology.jpg">Poster</a><a href="projects/protocol-before-pathology.html">Project</a><details class="bib"><summary>BibTeX</summary><pre>@inproceedings{prajapati2026protocol,
+  title     = {Protocol Before Pathology: A Measurement-Validity Framework for Clinical-Speech Benchmarks},
+  author    = {Prajapati, Sanjita and Rizzo, Matthew and Sharma, Anuj},
+  booktitle = {Proceedings of the Machine Learning for Health Symposium},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {346},
+  year      = {2026}
+}</pre></details></div>
         </article>
-        <article class="pub">
-          <span class="pub-venue">AIAS+ 2026</span>
-          <div><h3>Acoustic Detectability Across Clinical Conditions in Bridge2AI Voice</h3><p class="authors"><b>S. Prajapati</b>, K. Reddy, M. Rizzo, A. Sharma. Chen Institute Symposium AIAS+ 2026. Accepted; ACM proceedings forthcoming.</p></div>
-          <div class="pub-links"><a href="projects/acoustic-detectability.html">Case study</a><a href="https://www.aiasplus.org/" target="_blank" rel="noopener">Conference</a></div>
+        <article class="pub" data-cat="accepted">
+          <span class="pub-venue">AIAS+ 2026<em class="pub-status">Accepted</em></span>
+          <div><h3>Acoustic Detectability Across Clinical Conditions in Bridge2AI Voice</h3><p class="authors"><b>Sanjita Prajapati</b>, K. Reddy, Matthew Rizzo, Anuj Sharma. Chen Institute Symposium AIAS+ 2026. Accepted; ACM proceedings forthcoming.</p></div>
+          <div class="pub-links"><a href="projects/acoustic-detectability.html">Project</a><a href="https://www.aiasplus.org/" target="_blank" rel="noopener">Conference</a></div>
         </article>
-        <article class="pub">
-          <span class="pub-venue">AIAS+ 2026</span>
-          <div><h3>Probing Cognitive Information in Self-Supervised Speech Representations from Naturalistic In-Vehicle Conversations</h3><p class="authors"><b>S. Prajapati</b>, et al. Chen Institute Symposium AIAS+ 2026. Accepted; ACM proceedings forthcoming.</p></div>
-          <div class="pub-links"><a href="projects/in-vehicle-cognition.html">Case study</a><a href="https://www.aiasplus.org/" target="_blank" rel="noopener">Conference</a></div>
+        <article class="pub" data-cat="accepted">
+          <span class="pub-venue">AIAS+ 2026<em class="pub-status">Accepted</em></span>
+          <div><h3>Probing Cognitive Information in Self-Supervised Speech Representations from Naturalistic In-Vehicle Conversations</h3><p class="authors"><b>Sanjita Prajapati</b>, et al. Chen Institute Symposium AIAS+ 2026. Accepted; ACM proceedings forthcoming.</p></div>
+          <div class="pub-links"><a href="projects/in-vehicle-cognition.html">Project</a><a href="https://www.aiasplus.org/" target="_blank" rel="noopener">Conference</a></div>
         </article>
-        <article class="pub">
-          <span class="pub-venue">SoftwareX 2026</span>
-          <div><h3>TrafficAtlas: An AI-powered cloud native platform for semantic curation and sparsity analysis of traffic video datasets</h3><p class="authors">A. Dumka, R. Jain, <b>S. Prajapati</b>, A. Sharma. SoftwareX 36, 103207. Published.</p></div>
-          <div class="pub-links"><a href="https://doi.org/10.1016/j.softx.2026.103207" target="_blank" rel="noopener">DOI</a></div>
+        <article class="pub" data-cat="published">
+          <span class="pub-venue">SoftwareX 2026<em class="pub-status">Published</em></span>
+          <div><h3>TrafficAtlas: An AI-powered cloud native platform for semantic curation and sparsity analysis of traffic video datasets</h3><p class="authors">A. Dumka, R. Jain, <b>Sanjita Prajapati</b>, Anuj Sharma. SoftwareX 36, 103207. Published.</p></div>
+          <div class="pub-links"><a href="https://doi.org/10.1016/j.softx.2026.103207" target="_blank" rel="noopener">DOI</a><details class="bib"><summary>BibTeX</summary><pre>@article{dumka2026trafficatlas,
+  title   = {TrafficAtlas: An AI-powered cloud native platform for semantic curation and sparsity analysis of traffic video datasets},
+  author  = {Dumka, A. and Jain, R. and Prajapati, Sanjita and Sharma, Anuj},
+  journal = {SoftwareX},
+  volume  = {36},
+  pages   = {103207},
+  year    = {2026},
+  doi     = {10.1016/j.softx.2026.103207}
+}</pre></details></div>
         </article>
-        <article class="pub">
-          <span class="pub-venue">CTRG 2025</span>
-          <div><h3>Artificial Dawn: GAN-Based Enhancement for Nighttime Detection of FHWA Class 2/3 Vehicles in Transportation Systems</h3><p class="authors"><b>S. Prajapati</b>, et al. 8th Conference of Transportation Research Group of India, IIT Guwahati. Accepted; publication details pending.</p></div>
-          <div class="pub-links"><a href="projects/artificial-dawn.html">Case study</a><a href="https://ctrg2025.trgindia.org/page_details.php?slno=32&amp;title=accepted-paper-id" target="_blank" rel="noopener">Accepted papers</a></div>
+        <article class="pub" data-cat="accepted">
+          <span class="pub-venue">CTRG 2025<em class="pub-status">Accepted</em></span>
+          <div><img class="pub-thumb" src="assets/img/thermal-gan.jpg" alt="Night-to-day image translation for vehicle detection" loading="lazy"><h3>Artificial Dawn: GAN-Based Enhancement for Nighttime Detection of FHWA Class 2/3 Vehicles in Transportation Systems</h3><p class="authors"><b>Sanjita Prajapati</b>, et al. 8th Conference of Transportation Research Group of India, IIT Guwahati. Accepted; publication details pending.</p></div>
+          <div class="pub-links"><a href="projects/artificial-dawn.html">Project</a><a href="https://ctrg2025.trgindia.org/page_details.php?slno=32&amp;title=accepted-paper-id" target="_blank" rel="noopener">Accepted papers</a></div>
         </article>
-        <article class="pub">
-          <span class="pub-venue">AIAS 2025</span>
-          <div><h3>Multi-Frame Grid Perspective for Traffic Video Captioning and Context-Aware VQA</h3><p class="authors"><b>S. Prajapati</b>, A. Dumka, R. Thakulla, A. Goswami, K. Ahmadi Dehrashid, A. Sharma. EPiC Series in Technology 3, 65–76. Published.</p></div>
-          <div class="pub-links"><a href="projects/multi-frame-grid.html">Case study</a><a href="https://doi.org/10.29007/3hbg" target="_blank" rel="noopener">DOI</a></div>
+        <article class="pub" data-cat="published">
+          <span class="pub-venue">AIAS 2025<em class="pub-status">Published</em></span>
+          <div><img class="pub-thumb" src="assets/img/multi-frame-grid.jpg" alt="Multi-frame grid visual prompts for traffic video" loading="lazy"><h3>Multi-Frame Grid Perspective for Traffic Video Captioning and Context-Aware VQA</h3><p class="authors"><b>Sanjita Prajapati</b>, A. Dumka, R. Thakulla, A. Goswami, K. Ahmadi Dehrashid, Anuj Sharma. EPiC Series in Technology 3, 65–76. Published.</p></div>
+          <div class="pub-links"><a href="https://doi.org/10.29007/3hbg" target="_blank" rel="noopener">DOI</a><a href="projects/multi-frame-grid.html">Project</a><details class="bib"><summary>BibTeX</summary><pre>@inproceedings{prajapati2025multiframe,
+  title     = {Multi-Frame Grid Perspective for Traffic Video Captioning and Context-Aware VQA},
+  author    = {Prajapati, Sanjita and Dumka, A. and Thakulla, R. and Goswami, A. and Ahmadi Dehrashid, K. and Sharma, Anuj},
+  booktitle = {EPiC Series in Technology},
+  volume    = {3},
+  pages     = {65--76},
+  year      = {2025},
+  doi       = {10.29007/3hbg}
+}</pre></details></div>
         </article>
-        <article class="pub">
-          <span class="pub-venue">CVPR-W 2024</span>
-          <div><h3>The 8th AI City Challenge</h3><p class="authors">S. Wang, et al. (including <b>S. Prajapati</b>). IEEE/CVF CVPR Workshops, 7261–7272.</p></div>
-          <div class="pub-links"><a href="projects/ai-city-challenge.html">Case study</a><a href="https://openaccess.thecvf.com/content/CVPR2024W/AICity/html/Wang_The_8th_AI_City_Challenge_CVPRW_2024_paper.html" target="_blank" rel="noopener">Paper</a><a href="https://www.aicitychallenge.org/2024-data-and-evaluation/" target="_blank" rel="noopener">Benchmark</a></div>
+        <article class="pub" data-cat="published">
+          <span class="pub-venue">CVPR-W 2024<em class="pub-status">Published</em></span>
+          <div><h3>The 8th AI City Challenge</h3><p class="authors">S. Wang, et al. (including <b>Sanjita Prajapati</b>). IEEE/CVF CVPR Workshops, 7261–7272.</p></div>
+          <div class="pub-links"><a href="https://openaccess.thecvf.com/content/CVPR2024W/AICity/html/Wang_The_8th_AI_City_Challenge_CVPRW_2024_paper.html" target="_blank" rel="noopener">Paper</a><a href="https://www.aicitychallenge.org/2024-data-and-evaluation/" target="_blank" rel="noopener">Benchmark</a><a href="projects/ai-city-challenge.html">Project</a><details class="bib"><summary>BibTeX</summary><pre>@inproceedings{wang2024aicity,
+  title     = {The 8th AI City Challenge},
+  author    = {Wang, S. and others},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops},
+  pages     = {7261--7272},
+  year      = {2024}
+}</pre></details></div>
         </article>
-        <article class="pub">
-          <span class="pub-venue">CVPR-W 2023</span>
-          <div><h3>The 7th AI City Challenge</h3><p class="authors">M. Naphade, et al. (including <b>S. Prajapati</b>). IEEE/CVF CVPR Workshops, 5538–5548.</p></div>
-          <div class="pub-links"><a href="projects/ai-city-challenge.html">Case study</a><a href="https://openaccess.thecvf.com/content/CVPR2023W/AICity/html/Naphade_The_7th_AI_City_Challenge_CVPRW_2023_paper.html" target="_blank" rel="noopener">Paper</a><a href="https://www.aicitychallenge.org/2023-data-and-evaluation/" target="_blank" rel="noopener">Benchmark</a></div>
+        <article class="pub" data-cat="published">
+          <span class="pub-venue">CVPR-W 2023<em class="pub-status">Published</em></span>
+          <div><h3>The 7th AI City Challenge</h3><p class="authors">M. Naphade, et al. (including <b>Sanjita Prajapati</b>). IEEE/CVF CVPR Workshops, 5538–5548.</p></div>
+          <div class="pub-links"><a href="https://openaccess.thecvf.com/content/CVPR2023W/AICity/html/Naphade_The_7th_AI_City_Challenge_CVPRW_2023_paper.html" target="_blank" rel="noopener">Paper</a><a href="https://www.aicitychallenge.org/2023-data-and-evaluation/" target="_blank" rel="noopener">Benchmark</a><a href="projects/ai-city-challenge.html">Project</a><details class="bib"><summary>BibTeX</summary><pre>@inproceedings{naphade2023aicity,
+  title     = {The 7th AI City Challenge},
+  author    = {Naphade, M. and others},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops},
+  pages     = {5538--5548},
+  year      = {2023}
+}</pre></details></div>
         </article>
       </div>
-
-      <div class="section-head" style="margin-top: 80px"><div><span class="eyebrow">02</span><h2>Preprints &amp; <em>reports</em></h2></div></div>
+      </div>
+      <div class="pub-group" data-cat="preprint report" style="margin-top: 80px">
+      <div class="section-head"><div><span class="eyebrow">02</span><h2>Preprints &amp; <em>reports</em></h2></div></div>
       <div class="pubs">
-        <article class="pub">
-          <span class="pub-venue">arXiv 2024</span>
-          <div><h3>Evaluation and Comparison of Visual Language Models for Transportation Engineering Problems</h3><p class="authors"><b>S. Prajapati</b>, T. Singh, C. Hegde, P. Chakraborty. arXiv:2409.02278. Second place, Thomas J. Seburn Student Paper Award.</p></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2409.02278" target="_blank" rel="noopener">arXiv</a></div>
+        <article class="pub" data-cat="preprint">
+          <span class="pub-venue">arXiv 2024<em class="pub-status">Preprint</em></span>
+          <div><img class="pub-thumb" src="assets/img/vlm-transportation.jpg" alt="Vision-language models on transportation tasks" loading="lazy"><h3>Evaluation and Comparison of Visual Language Models for Transportation Engineering Problems</h3><p class="authors"><b>Sanjita Prajapati</b>, T. Singh, C. Hegde, P. Chakraborty. arXiv:2409.02278. Second place, Thomas J. Seburn Student Paper Award.</p></div>
+          <div class="pub-links"><a href="https://arxiv.org/abs/2409.02278" target="_blank" rel="noopener">arXiv</a><details class="bib"><summary>BibTeX</summary><pre>@article{prajapati2024vlm,
+  title   = {Evaluation and Comparison of Visual Language Models for Transportation Engineering Problems},
+  author  = {Prajapati, Sanjita and Singh, T. and Hegde, C. and Chakraborty, P.},
+  journal = {arXiv preprint arXiv:2409.02278},
+  year    = {2024}
+}</pre></details></div>
         </article>
-        <article class="pub">
-          <span class="pub-venue">arXiv 2022</span>
-          <div><h3>Thermal infrared image based vehicle detection in low-level illumination conditions using multi-level GANs</h3><p class="authors">S. Bhargava, <b>S. Prajapati</b>, P. Chakraborty. arXiv:2209.09808 (revised 2023).</p></div>
-          <div class="pub-links"><a href="https://arxiv.org/abs/2209.09808" target="_blank" rel="noopener">arXiv</a></div>
+        <article class="pub" data-cat="preprint">
+          <span class="pub-venue">arXiv 2022<em class="pub-status">Preprint</em></span>
+          <div><h3>Thermal infrared image based vehicle detection in low-level illumination conditions using multi-level GANs</h3><p class="authors">S. Bhargava, <b>Sanjita Prajapati</b>, P. Chakraborty. arXiv:2209.09808 (revised 2023).</p></div>
+          <div class="pub-links"><a href="https://arxiv.org/abs/2209.09808" target="_blank" rel="noopener">arXiv</a><details class="bib"><summary>BibTeX</summary><pre>@article{bhargava2022thermal,
+  title   = {Thermal infrared image based vehicle detection in low-level illumination conditions using multi-level GANs},
+  author  = {Bhargava, S. and Prajapati, Sanjita and Chakraborty, P.},
+  journal = {arXiv preprint arXiv:2209.09808},
+  year    = {2022}
+}</pre></details></div>
         </article>
-        <article class="pub">
-          <span class="pub-venue">Report 2026</span>
-          <div><h3>Improving Work Zone Management and Safety through AI-Powered Connected Vehicle Data Analysis</h3><p class="authors"><b>S. Prajapati</b>, A. Sharma, S. Knickerbocker. Smart Work Zone Deployment Initiative, InTrans Project 24-888, TPF-5(438). April 2026.</p></div>
-          <div class="pub-links"><a href="projects/workzoneiq.html">Case study</a><a href="https://reactor.ctre.iastate.edu/wp-content/uploads/2026/04/AI-powered_CV_data_analysis_w_cvr.pdf" target="_blank" rel="noopener">Report</a><a href="https://trid.trb.org/View/2693714" target="_blank" rel="noopener">TRID</a></div>
+        <article class="pub" data-cat="report">
+          <span class="pub-venue">Report 2026<em class="pub-status">Report</em></span>
+          <div><h3>Improving Work Zone Management and Safety through AI-Powered Connected Vehicle Data Analysis</h3><p class="authors"><b>Sanjita Prajapati</b>, Anuj Sharma, S. Knickerbocker. Smart Work Zone Deployment Initiative, InTrans Project 24-888, TPF-5(438). April 2026.</p></div>
+          <div class="pub-links"><a href="projects/workzoneiq.html">Project</a><a href="https://reactor.ctre.iastate.edu/wp-content/uploads/2026/04/AI-powered_CV_data_analysis_w_cvr.pdf" target="_blank" rel="noopener">Report</a><a href="https://trid.trb.org/View/2693714" target="_blank" rel="noopener">TRID</a><details class="bib"><summary>BibTeX</summary><pre>@techreport{prajapati2026workzone,
+  title       = {Improving Work Zone Management and Safety through AI-Powered Connected Vehicle Data Analysis},
+  author      = {Prajapati, Sanjita and Sharma, Anuj and Knickerbocker, S.},
+  institution = {Institute for Transportation, Iowa State University},
+  number      = {InTrans Project 24-888, TPF-5(438)},
+  year        = {2026},
+  month       = apr
+}</pre></details></div>
         </article>
       </div>
-
-      <div class="section-head" style="margin-top: 80px"><div><span class="eyebrow">03</span><h2>Under review &amp; <em>in preparation</em></h2></div><p>Titles only. Links and details will be added once each piece is published.</p></div>
+      </div>
+      <div class="pub-group" data-cat="review prep" style="margin-top: 80px">
+      <div class="section-head"><div><span class="eyebrow">03</span><h2>Under review &amp; <em>in preparation</em></h2></div><p>Titles only. Links and details will be added once each piece is published.</p></div>
       <div class="pubs">
-        <article class="pub review">
-          <span class="pub-venue">Under review</span>
-          <div><h3>MoIRAGE: Privacy-Preserving Clinical Speech Embeddings under Multi-Recording Identity-Linkage Attacks</h3><p class="authors"><b>S. Prajapati</b>, A. Dumka, M. Rizzo, A. Sharma. Under review, 2026.</p></div>
+        <article class="pub review" data-cat="review">
+          <span class="pub-venue">Manuscript<em class="pub-status">Under review</em></span>
+          <div><h3>MoIRAGE: Privacy-Preserving Clinical Speech Embeddings under Multi-Recording Identity-Linkage Attacks</h3><p class="authors"><b>Sanjita Prajapati</b>, A. Dumka, Matthew Rizzo, Anuj Sharma. Under review, 2026.</p></div>
           <div class="pub-links"><span class="pub-note">No link until published</span></div>
         </article>
-        <article class="pub review">
-          <span class="pub-venue">Under review</span>
-          <div><h3>VEBRA: When Do Video World Models Distinguish Between Possible Future Outcomes?</h3><p class="authors"><b>S. Prajapati</b>, et al. Under review, 2026.</p></div>
+        <article class="pub review" data-cat="review">
+          <span class="pub-venue">Manuscript<em class="pub-status">Under review</em></span>
+          <div><h3>VEBRA: When Do Video World Models Distinguish Between Possible Future Outcomes?</h3><p class="authors"><b>Sanjita Prajapati</b>, et al. Under review, 2026.</p></div>
           <div class="pub-links"><span class="pub-note">No link until published</span></div>
         </article>
-        <article class="pub review">
-          <span class="pub-venue">Under review</span>
-          <div><h3>Calibrated Cognitive Risk Modeling from Naturalistic Conversational Speech</h3><p class="authors"><b>S. Prajapati</b>, et al. Under review, 2026.</p></div>
+        <article class="pub review" data-cat="review">
+          <span class="pub-venue">Manuscript<em class="pub-status">Under review</em></span>
+          <div><h3>Calibrated Cognitive Risk Modeling from Naturalistic Conversational Speech</h3><p class="authors"><b>Sanjita Prajapati</b>, et al. Under review, 2026.</p></div>
           <div class="pub-links"><span class="pub-note">No link until published</span></div>
         </article>
-        <article class="pub review">
-          <span class="pub-venue">In preparation</span>
-          <div><h3>Physics-Grounded Crash Reconstruction and Counterfactual Traffic Scenario Generation</h3><p class="authors"><b>S. Prajapati</b>, et al. Manuscript in preparation.</p></div>
+        <article class="pub review" data-cat="prep">
+          <span class="pub-venue">Manuscript<em class="pub-status">In preparation</em></span>
+          <div><h3>Physics-Grounded Crash Reconstruction and Counterfactual Traffic Scenario Generation</h3><p class="authors"><b>Sanjita Prajapati</b>, et al. Manuscript in preparation.</p></div>
           <div class="pub-links"><span class="pub-note">No link until published</span></div>
         </article>
-        <article class="pub review">
-          <span class="pub-venue">In preparation</span>
-          <div><h3>Unified Scenario Representation and Physics-Grounded Synthetic Data Generation</h3><p class="authors"><b>S. Prajapati</b>, et al. Manuscript in preparation.</p></div>
+        <article class="pub review" data-cat="prep">
+          <span class="pub-venue">Manuscript<em class="pub-status">In preparation</em></span>
+          <div><h3>Unified Scenario Representation and Physics-Grounded Synthetic Data Generation</h3><p class="authors"><b>Sanjita Prajapati</b>, et al. Manuscript in preparation.</p></div>
           <div class="pub-links"><span class="pub-note">No link until published</span></div>
         </article>
-        <article class="pub review">
-          <span class="pub-venue">Book chapter</span>
-          <div><h3>Machine Learning and Big Data Processing for ITS</h3><p class="authors"><b>S. Prajapati</b>, A. Sharma, S. Mandal, L. Devi. Chapter manuscript with Iowa State and IIT Madras; publication details pending.</p></div>
+        <article class="pub review" data-cat="prep">
+          <span class="pub-venue">Book chapter<em class="pub-status">In preparation</em></span>
+          <div><h3>Machine Learning and Big Data Processing for ITS</h3><p class="authors"><b>Sanjita Prajapati</b>, Anuj Sharma, S. Mandal, L. Devi. Chapter manuscript with Iowa State and IIT Madras; publication details pending.</p></div>
           <div class="pub-links"><span class="pub-note">No link until published</span></div>
         </article>
+      </div>
       </div>
     </div>
   </section>

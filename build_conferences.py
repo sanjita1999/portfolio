@@ -78,7 +78,7 @@ def main():
   </section>'''
     (SITE / "conferences.html").write_text(page("Conferences — Sanjita Prajapati",
         "Conferences where Sanjita Prajapati has presented papers, posters and talks, with photo galleries.",
-        main_html, 0, "conferences.html"), encoding="utf-8")
+        main_html, 0, "conferences.html", url="conferences.html"), encoding="utf-8")
     print(f"wrote conferences.html ({len(items)} events, {photos} photos)")
 
 if __name__ == "__main__":

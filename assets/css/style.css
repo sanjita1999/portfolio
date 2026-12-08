@@ -880,3 +880,21 @@ body > footer .socials { display: none; }
 .anim-hack .spark { transform-origin: center; transform-box: fill-box; animation: twinkle 2.1s ease-in-out infinite; opacity: 0; }
 @keyframes twinkle { 0%, 100% { transform: scale(.4); opacity: 0; } 50% { transform: scale(1); opacity: .9; } }
 @media (max-width: 640px) { .jumps { display: grid; gap: 8px; } .jumps .filter { width: 100%; text-align: left; } }
+.anim-rack .led { fill: currentColor; animation: blink 1.8s steps(2) infinite; }
+
+/* ---------- Review round: publications, marquee labels ---------- */
+.pub-status { display: block; font-style: normal; font-weight: 500; font-size: 11px; color: var(--muted); margin-top: 6px; letter-spacing: .1em; }
+.pub-thumb { display: block; width: 100%; max-width: 300px; aspect-ratio: 16 / 7; object-fit: cover; object-position: center top; border-radius: 6px; border: 1px solid var(--line); background: #fff; margin: 0 0 12px; }
+.pub-links { align-items: flex-start; }
+.bib { width: 100%; }
+.bib summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; font-size: 13.5px; font-weight: 600; padding: 7px 12px; border-radius: 999px; border: 1px solid var(--line); min-height: 34px; }
+.bib summary::-webkit-details-marker { display: none; }
+.bib summary:hover, .bib[open] summary { border-color: var(--ink); }
+.bib pre { margin: 10px 0 0; padding: 12px 14px; font: 12px/1.55 var(--mono); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; overflow-x: auto; white-space: pre; max-width: min(560px, 82vw); }
+.pub-group[hidden] { display: none; }
+.marquee i { font-style: normal; color: var(--accent); margin-right: 8px; opacity: .85; }
+.question p i { display: block; margin-top: 8px; font-style: normal; font: 500 11.5px/1.5 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--accent); }
+.belief { margin: 0; padding: 40px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: center; }
+.belief p { font-family: var(--display); font-weight: 400; font-size: clamp(32px, 4.6vw, 60px); line-height: 1.08; letter-spacing: -.01em; text-wrap: balance; max-width: 16ch; margin: 0 auto; }
+.belief em { color: var(--accent); }
+.belief footer { margin-top: 16px; font-size: 15px; color: var(--muted); }
